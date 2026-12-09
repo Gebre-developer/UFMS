@@ -1,0 +1,36 @@
+
+<?php
+
+// Load the Health Controller
+require_once __DIR__ . '/../controllers/HealthController.php';
+
+// Define the available API routes
+return [
+
+    // Health check route
+    'GET /api/health' => function () {
+
+        HealthController::index();
+
+    }
+
+];
+
+<?php
+
+// Define the available API routes
+return [
+
+    // Health check route
+    'GET /api/health' => function () {
+
+        http_response_code(200);
+
+        echo json_encode([
+            'success' => true,
+            'message' => 'UFMS API is running successfully!'
+        ], JSON_PRETTY_PRINT);
+
+    }
+
+];
